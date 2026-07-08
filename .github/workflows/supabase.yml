@@ -27,6 +27,9 @@ jobs:
       - name: Apply all migrations (forward)
         run: supabase db reset
 
+      - name: Run pgTAP RLS tests
+        run: supabase db test
+
       - name: Verify rollback scripts exist for every migration
         run: |
           missing=0
